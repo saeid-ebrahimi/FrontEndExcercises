@@ -1,5 +1,5 @@
-import type { AxiosRequestConfig } from "axios";
 import api from "../../api/apiV2";
+import type { TAbortConfig } from "../type";
 
 const URLS = {
   getMeal: "search.php",
@@ -7,7 +7,7 @@ const URLS = {
 
 export const searchMeals = (
   query: string,
-  config: AxiosRequestConfig,
+  config: TAbortConfig,
 ) => {
   return api.get(URLS.getMeal, {
     baseURL:

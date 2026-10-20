@@ -1,8 +1,9 @@
 import './App.css'
-import { Users } from "./users"
+import { SearchMeal } from './meal/components/search-meals'
 function App() {
   return <>
-    <Users />
+    {/* <Users /> */}
+    <SearchMeal />
   </>
 }
 

@@ -1,4 +1,3 @@
-export * from "./components/users";
 export * from "./components/lazy-loader";
 export * from "./hooks/useFetchMeals";
 export * from "./hooks/useApiStatus";
