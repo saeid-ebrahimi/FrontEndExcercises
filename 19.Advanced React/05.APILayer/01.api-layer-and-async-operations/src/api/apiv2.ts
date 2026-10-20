@@ -1,18 +1,12 @@
 import axios, {
   type AxiosError,
   type AxiosInstance,
-  type AxiosRequestConfig,
   type AxiosResponse,
 } from "axios";
+import type { TRequestConfig } from "../meal";
 
 const axiosParams = {
   baseURL: "http://localhost:8080",
-};
-
-type TAbortConfig = {
-  abort?: (
-    cancel: (message?: string) => void,
-  ) => void;
 };
 
 export const didAbort = (error: Error) =>
@@ -26,9 +20,6 @@ export const isApiError = (
 ) => axios.isAxiosError(error);
 
 const axiosInstance = axios.create(axiosParams);
-
-type TRequestConfig = AxiosRequestConfig &
-  TAbortConfig;
 
 const withAbort = <TArgs extends unknown[], T>(
   fn: (
@@ -73,43 +64,162 @@ const withAbort = <TArgs extends unknown[], T>(
   return executer;
 };
 
+// const withLogging = async (promise) => {
+//   promise.catch((error) => {
+//     if (!process.env.REACT_APP_DEBUG_API)
+//       throw error;
+
+//     if (error.response) {
+//       console.log(error.response.data);
+//       console.log(error.response.status);
+//       console.log(error.response.headers);
+//     } else if (error.request) {
+//       console.log(error.request);
+//     } else {
+//       console.log("Error:", error.message);
+//     }
+//     console.log(error.config);
+//     throw error;
+//   });
+// };
+
+const withLogging = <T>(
+  promise: Promise<AxiosResponse<T>>,
+): Promise<AxiosResponse<T>> => {
+  return promise.catch((error: unknown) => {
+    //@ts-expect-error: cannot find process
+    if (!process.env.REACT_APP_DEBUG_API) {
+      throw error;
+    }
+
+    if (axios.isAxiosError(error)) {
+      if (error.response) {
+        console.log(error.response.data);
+        console.log(error.response.status);
+        console.log(error.response.headers);
+      } else if (error.request) {
+        console.log(error.request);
+      } else {
+        console.log("Error:", error.message);
+      }
+
+      console.log(error.config);
+    } else {
+      console.log("Error:", error);
+    }
+
+    throw error;
+  });
+};
+
+// const api = (instance: AxiosInstance) => {
+//   return {
+//     get: (
+//       url: string,
+//       config: AxiosRequestConfig = {},
+//     ) =>
+//       withLogging(
+//         withAbort(() =>
+//           instance.get(url, config),
+//         ),
+//       ),
+//     delete: (
+//       url: string,
+//       config: AxiosRequestConfig = {},
+//     ) =>
+//       withLogging(
+//         withAbort(() =>
+//           instance.delete(url, config),
+//         ),
+//       ),
+//     post: (
+//       url: string,
+//       body?: unknown,
+//       config: AxiosRequestConfig = {},
+//     ) =>
+//       withLogging(
+//         withAbort(() =>
+//           instance.post(url, body, config),
+//         ),
+//       ),
+//     patch: (
+//       url: string,
+//       body?: unknown,
+//       config: AxiosRequestConfig = {},
+//     ) =>
+//       withLogging(
+//         withAbort(() =>
+//           instance.patch(url, body, config),
+//         ),
+//       ),
+//     put: (
+//       url: string,
+//       body?: unknown,
+//       config: AxiosRequestConfig = {},
+//     ) =>
+//       withLogging(
+//         withAbort(() =>
+//           instance.put(url, body, config),
+//         ),
+//       ),
+//   };
+// };
+
 const api = (instance: AxiosInstance) => {
   return {
     get: (
       url: string,
-      config: AxiosRequestConfig = {},
+      config: TRequestConfig = {},
     ) =>
-      withAbort(() => instance.get(url, config)),
+      withLogging(
+        withAbort(instance.get)(url, config),
+      ),
+
     delete: (
       url: string,
-      config: AxiosRequestConfig = {},
+      config: TRequestConfig = {},
     ) =>
-      withAbort(() =>
-        instance.delete(url, config),
+      withLogging(
+        withAbort(instance.delete)(url, config),
       ),
+
     post: (
       url: string,
       body?: unknown,
-      config: AxiosRequestConfig = {},
+      config: TRequestConfig = {},
     ) =>
-      withAbort(() =>
-        instance.post(url, body, config),
+      withLogging(
+        withAbort(instance.post)(
+          url,
+          body,
+          config,
+        ),
       ),
+
     patch: (
       url: string,
       body?: unknown,
-      config: AxiosRequestConfig = {},
+      config: TRequestConfig = {},
     ) =>
-      withAbort(() =>
-        instance.patch(url, body, config),
+      withLogging(
+        withAbort(instance.patch)(
+          url,
+          body,
+          config,
+        ),
       ),
+
     put: (
       url: string,
       body?: unknown,
-      config: AxiosRequestConfig = {},
+      config: TRequestConfig = {},
     ) =>
-      withAbort(() =>
-        instance.put(url, body, config),
+      withLogging(
+        withAbort(instance.put)(
+          url,
+          body,
+          config,
+        ),
       ),
   };
 };

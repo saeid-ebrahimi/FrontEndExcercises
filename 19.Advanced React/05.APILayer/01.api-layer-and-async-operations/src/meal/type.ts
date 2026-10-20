@@ -24,12 +24,6 @@ export type TUseApiStatusReturn = {
   >;
 } & TApiStatusFlags;
 
-export type TAbortConfig = AxiosRequestConfig & {
-  abort?: (
-    cancel: (message?: string) => void,
-  ) => void;
-};
-
 export type TAbortRef = {
   abort?: (message?: string) => void;
 };
@@ -37,6 +31,14 @@ export type TAbortRef = {
 export type TMealItemProps = {
   odd: boolean;
 };
+
+export type TAbortConfig = {
+  abort?: (
+    cancel: (message?: string) => void,
+  ) => void;
+};
+export type TRequestConfig = AxiosRequestConfig &
+  TAbortConfig;
 
 export type TMeal = {
   dateModified: string;
