@@ -41,3 +41,9 @@ export interface ApiClient {
     config?: CustomAxiosRequestConfig,
   ) => Promise<AxiosResponse<T>>;
 }
+
+export interface Quote {
+  id: number;
+  quote: string;
+  author: string;
+}
