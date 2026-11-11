@@ -14,3 +14,8 @@ export const postQuote = (
 
 export const resetQuotes = () =>
   api.post("reset", {});
+
+export const fetchQuoteByPage = (page: number) =>
+  api
+    .get("", { params: { page } })
+    .then((res) => res.data);

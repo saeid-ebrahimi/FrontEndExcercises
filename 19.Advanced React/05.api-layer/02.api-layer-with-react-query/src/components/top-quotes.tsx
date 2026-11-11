@@ -1,12 +1,8 @@
 import { useQuery } from "react-query";
 import styled from "styled-components";
 import { fetchTopQuotes } from "../api/quoteApi";
+import { Quote } from "../api/types";
 
-interface Quote {
-  id: string | number;
-  quote: string;
-  author: string;
-}
 
 const Container = styled.div`
   padding-top: 8px;
