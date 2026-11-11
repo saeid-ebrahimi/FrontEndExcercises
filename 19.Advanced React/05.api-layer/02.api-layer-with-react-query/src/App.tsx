@@ -1,9 +1,10 @@
+import "react-toastify/dist/ReactToastify.css";
 import { QueryClient, QueryClientProvider } from "react-query";
 import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 // import FetchTopQuotes from "./components/top-quotes";
+// import PaginatedQuotes from "./components/paginated-quotes";
 import UpdateQuotes from "./components/updateQuotes";
-import PaginatedQuotes from "./components/paginated-quotes";
+import InfiniteScrollQuotes from "./components/infinite-scroll-quotes";
 
 const queryClient = new QueryClient();
 
@@ -14,7 +15,8 @@ function App() {
         <ToastContainer />
         <UpdateQuotes />
         {/* <FetchTopQuotes /> */}
-        <PaginatedQuotes />
+        {/* <PaginatedQuotes /> */}
+        <InfiniteScrollQuotes />
       </QueryClientProvider>
     </>
   );

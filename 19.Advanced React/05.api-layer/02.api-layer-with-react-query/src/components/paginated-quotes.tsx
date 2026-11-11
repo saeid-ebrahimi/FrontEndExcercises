@@ -91,7 +91,7 @@ const NextPageButton = styled.button<{ isLoading?: boolean }>`
 const FetchingMessage = styled.p`
   width:100%;
   text-align: center;
-  color: orange;
+  color: lightblue;
 `;
 
 const PaginationContainer = styled.div`
