@@ -1,11 +1,11 @@
 import api from "./api";
 import { Quote } from "./types";
 
-export const fetchTopQuotes = (): Promise<
-  Quote[]
-> =>
+export const fetchTopQuotes = (
+  config = {},
+): Promise<Quote[]> =>
   api
-    .get("top_quotes")
+    .get("top_quotes", config)
     .then((res) => res.data.quotes);
 
 export const postQuote = (
