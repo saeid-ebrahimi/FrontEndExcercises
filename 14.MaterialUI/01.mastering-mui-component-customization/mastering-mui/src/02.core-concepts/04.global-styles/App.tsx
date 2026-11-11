@@ -30,8 +30,11 @@ declare module "@mui/material/styles" {
 const theme = createTheme({
     components: {
         "MuiButton": { // component name
+            defaultProps: {
+                disableRipple: true,
+            },
             styleOverrides: {
-                root: { // Rule name in component API
+                root: { // Rule name or Slot in component API
                     borderRadius: "0.5rem",
                     height: "48px",
                 },
