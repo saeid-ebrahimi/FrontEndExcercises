@@ -33,8 +33,34 @@ const FormGroup = styled.div`
 
 const Label = styled.label``;
 
-const Input = styled.input``;
+export const Input = styled.input`
+  width: 100%;
+  padding: 12px 16px;
+  height: 48px;
+  font-size: 1.5rem;
+  color: #2d3748;
+  background-color: #f7fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.2s ease-in-out;
 
+  /* Placeholder styling */
+  &::placeholder {
+    color: #a0aec0;
+  }
+
+  /* Focus and Hover effects */
+  &:hover {
+    border-color: #cbd5e0;
+  }
+
+  &:focus {
+    border-color: #4299e1;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.15);
+  }
+`;
 const Button = styled.button<{ isLoading?: boolean }>`
   background-color: ${(props) => (props.isLoading ? "#CBD5E0" : "#4299E1")};
   color: ${(props) => (props.isLoading ? "#A0AEC0" : "#fff")};
