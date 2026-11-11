@@ -19,3 +19,10 @@ export const fetchQuoteByPage = (page: number) =>
   api
     .get("", { params: { page } })
     .then((res) => res.data);
+
+export const fetchQuoteByCursor = (
+  cursor: number,
+) =>
+  api
+    .get("", { params: { cursor } })
+    .then((res) => res.data);
