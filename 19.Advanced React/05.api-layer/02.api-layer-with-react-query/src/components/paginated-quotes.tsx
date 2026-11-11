@@ -88,8 +88,9 @@ const NextPageButton = styled.button<{ isLoading?: boolean }>`
   min-width: 100px;
 `;
 
-const LoadingSpan = styled.span`
-  padding-left: 25px;
+const FetchingMessage = styled.p`
+  width:100%;
+  text-align: center;
   color: orange;
 `;
 
@@ -128,7 +129,7 @@ const PaginatedQuotes = () => {
                             ))}
                         </div>
                         <div>
-                            {isFetching ? <LoadingSpan>Loading...</LoadingSpan> : null}{" "}
+                            {isFetching ? <FetchingMessage>Fetching...</FetchingMessage> : null}{" "}
                             <PaginationContainer>
                                 <PageButton
                                     onClick={() => setPage((old) => Math.max(old - 1, 0))}
