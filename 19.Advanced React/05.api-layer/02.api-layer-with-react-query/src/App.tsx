@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "react-query";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import FetchTopQuotes from "./components/top-quotes";
+// import FetchTopQuotes from "./components/top-quotes";
 import UpdateQuotes from "./components/updateQuotes";
 import PaginatedQuotes from "./components/paginated-quotes";
 
