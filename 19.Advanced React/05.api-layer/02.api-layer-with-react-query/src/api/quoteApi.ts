@@ -7,3 +7,10 @@ export const fetchTopQuotes = (): Promise<
   api
     .get("top_quotes")
     .then((res) => res.data.quotes);
+
+export const postQuote = (
+  quote: Omit<Quote, "id">,
+) => api.post("", quote);
+
+export const resetQuotes = () =>
+  api.post("reset", {});
