@@ -1,7 +1,7 @@
 import "./style.css";
 
-interface IClassInfoProps { name: string; course: string }
-const ClassInfo = ({ name, course }: IClassInfoProps) => {
+interface IClassInfoProps { name: string; course?: string }
+const ClassInfo = ({ name, course = "Advanced Typescript" }: IClassInfoProps) => {
   return (
     <section className="custom-info">
       <header className="custom-info-header">

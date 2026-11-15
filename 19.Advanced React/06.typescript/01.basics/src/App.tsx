@@ -4,7 +4,7 @@ import "./App.css";
 function App() {
   return (
     <main className="app">
-      <ClassInfo name={"John"} course={"Advanced React"} />
+      <ClassInfo name={"John"} />
     </main>
   );
 }
