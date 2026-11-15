@@ -19,7 +19,8 @@ export function CardFunctionality() {
                 avatar={<Avatar alt={"writer"} src={testImage}>W</Avatar>}
                 action={<Button size={"small"} variant="contained" onClick={() => {
                     console.log("Have some adventure");
-                }}>Adventure</Button>} title={"My Card"} subheader={"February 28 2025"} />
+                }}>Adventure</Button>} title={"My Card"} subheader={"February 28 2025"}
+            />
             <CardActionArea onClick={() => { console.log("Card Clicked") }}>
                 <CardMedia component={"img"} image={testImage} alt={"test media"} height={300} />
                 {/* <CardMedia component={"video"} height={300} preload={"metadata"} poster={testImage} controls src={testVideo} /> */}
