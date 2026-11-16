@@ -1,3 +1,5 @@
+// props with children types
+
 import { PropsWithChildren } from "react";
 import "./style.css";
 

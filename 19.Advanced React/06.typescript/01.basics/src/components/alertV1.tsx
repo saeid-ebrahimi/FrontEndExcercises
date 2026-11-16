@@ -1,3 +1,5 @@
+// variant types
+
 type AlertProps = {
   variant: "no-code"
 } | {

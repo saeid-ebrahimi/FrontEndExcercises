@@ -1,3 +1,5 @@
+// requiring props
+
 type TAlertVariantProps = {
   variant: "no-code";
 }
