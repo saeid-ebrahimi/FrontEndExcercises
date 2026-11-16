@@ -1,7 +1,12 @@
+// differentiating props
+
 type ProfileProps = {
-  showLinkedin?: boolean;
-  linkedinId?: string;
-  githubId?: string;
+  showLinkedin: true;
+  linkedinId: string;
+} |
+{
+  showLinkedin: false;
+  githubId: string;
 };
 
 const Profile = (props: ProfileProps) => {
