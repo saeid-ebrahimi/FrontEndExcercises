@@ -2,7 +2,8 @@ import "./App.css";
 // import ClassInfo from "./components/class-info/class-info";
 // import Card from "./components/card";
 // import { ExampleComponent } from "./components/ExampleComponent";
-import { InputField } from "./components/InputField";
+// import { InputField } from "./components/InputField";
+// import Label from "./components/label";
 
 function App() {
   return (
@@ -22,10 +23,11 @@ function App() {
         </Card>
       </Card> */}
       {/* <ExampleComponent data={{}} /> */}
-      <InputField label={"username"} />
+      {/* <InputField label={"username"} />
       <InputField label={"name"} value={"John"} onChange={(e) => {
         console.log(e.target);
       }} />
+      <Label space={"l"} /> */}
     </main>
   );
 }
