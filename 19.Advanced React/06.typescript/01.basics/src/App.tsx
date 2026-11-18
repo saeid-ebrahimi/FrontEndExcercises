@@ -1,4 +1,5 @@
 import "./App.css";
+import Button from "./components/buttons";
 // import ClassInfo from "./components/class-info/class-info";
 // import Card from "./components/card";
 // import { ExampleComponent } from "./components/ExampleComponent";
@@ -28,6 +29,7 @@ function App() {
         console.log(e.target);
       }} />
       <Label space={"l"} /> */}
+      <Button variant={"reset"} />
     </main>
   );
 }
