@@ -4,11 +4,9 @@ const classNames = {
   tertiary: "primary-yellow-500 color-black",
 };
 
-type ButtonProps = {
-  variant: "primary" | "secondary" | "tertiary";
-};
+type TButtonProps = { variant: keyof typeof classNames }
 
-export const Button = (props: ButtonProps) => {
+export const Button = (props: TButtonProps) => {
   return <button className={classNames[props.variant]}>Click me!</button>;
 };
 
