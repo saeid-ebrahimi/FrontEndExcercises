@@ -7,4 +7,6 @@ const BUTTON_TYPES = {
 type ButtonTypes = typeof BUTTON_TYPES;
 
 type TypesKeys = keyof ButtonTypes;
+
+// without using const the type of TypeValues is string;
 type TypeValues = ButtonTypes[TypesKeys];
