@@ -1,9 +1,17 @@
 const express = require('express');
+const cors = require("cors");
 const shuffle = require('lodash.shuffle');
 const booksData = require('./books.json');
 
 const app = express();
 const port = 4000;
+
+// CORS configuration
+app.use(
+  cors({
+    origin: "http://localhost:3000",
+  })
+);
 
 // Middleware to parse JSON data
 app.use(express.json());
