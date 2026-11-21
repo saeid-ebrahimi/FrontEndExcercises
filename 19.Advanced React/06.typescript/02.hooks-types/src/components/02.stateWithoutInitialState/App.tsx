@@ -15,7 +15,7 @@ export const fetchRandomBook = async () => {
   return response.data;
 };
 
-export const fetchBook = async (count: number) => {
+export const fetchBooks = async (count: number) => {
   const response = await api.get(`/api/books?limit=${count}`);
   return response.data;
 };
