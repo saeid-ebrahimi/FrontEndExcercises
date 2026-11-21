@@ -1,9 +1,8 @@
 import "./App.css";
-import Loader from "./components/02.stateWithoutInitialState/loader/loader";
-import { ChangeEvent, FormEvent, useEffect, useState } from "react";
-import { api } from "./components/api";
-import Book from "./components/02.stateWithoutInitialState/books/book";
-import Books from "./components/03.passingStatesAndEvents/books/books";
+import { ChangeEvent, FormEvent, useState } from "react";
+import { api } from "../api";
+import Book from "./books/book";
+import Books from "./books/books";
 
 export type TBook = {
   id: number;
