@@ -1,16 +1,19 @@
 import "./App.css";
+import { useUser } from "./components/08.TuplesWithCustomHooks/use-user";
 
-import { useState } from "react";
-
-export const useUrl = (defaultUrl: string) => {
-  const [url, setUrl] = useState(defaultUrl);
-
-  return [url, setUrl] as const;
-};
 
 function App() {
-  const [url, setUrl] = useUrl("google.com");
-  return <></>;
+  const [status, value] = useUser<{ name: string }>("/user");
+
+  if (status === "fetching") {
+    return <div>Fetching...</div>;
+  }
+
+  if (status === "error") {
+    return <div>Error: {value.message}</div>;
+  }
+
+  return <div>{value.name}</div>;
 }
 
 
