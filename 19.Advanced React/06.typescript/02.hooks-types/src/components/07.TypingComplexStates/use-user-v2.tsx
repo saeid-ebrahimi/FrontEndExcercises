@@ -1,11 +1,22 @@
 import { useState, useEffect } from "react";
 
-type State = "fetching" | "fetched" | "error"
+type State = {
+  status: "fetching" | "fetched";
+}
+  |
+{
+  status: "error";
+  error: Error;
+}
 export const useUser = (src: string) => {
-  const [state, setState] = useState<State>("fetching");
+  const [state, setState] = useState<State>({
+    status: "fetching"
+  });
 
   useEffect(() => {
-    setState("fetching");
+    setState({
+      status: "fetching"
+    });
 
     let aborted = false;
 
@@ -17,13 +28,18 @@ export const useUser = (src: string) => {
 
         //do something with the data
 
-        setState("fetched");
+        setState({
+          status: "fetched"
+        });
       })
       .catch((error) => {
         if (aborted) {
           return;
         }
-        setState("error");
+        setState({
+          status: "error",
+          error
+        });
       });
 
     return () => {
