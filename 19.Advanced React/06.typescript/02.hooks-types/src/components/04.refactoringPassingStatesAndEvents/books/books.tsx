@@ -1,6 +1,6 @@
 import { Dispatch, PropsWithChildren, SetStateAction, useState } from "react";
 import "./books.css";
-import { fetchBooks, TBook } from "../../../App";
+import { fetchBooks, TBook } from "../App";
 
 
 export interface IBooksProps {
