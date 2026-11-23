@@ -1,9 +1,9 @@
-import { useState, useReducer } from "react";
+import { useReducer } from "react";
 import "./style.css";
 
 type InitialState = {
   items: number;
-  inputItems: string | number;
+  inputItems: number;
 };
 
 const initialState: InitialState = {
@@ -11,7 +11,14 @@ const initialState: InitialState = {
   inputItems: 0,
 };
 
-const cartReducer = (state = initialState, action: any) => {
+type TRawAction = {
+  type: "increase" | "decrease" | "reset" | "updateItemsFromInput";
+}
+type TActionWithPayload = {
+  type: "updateInputItems";
+  payload: number;
+}
+const cartReducer = (state = initialState, action: TRawAction | TActionWithPayload) => {
   const { items, inputItems } = state;
 
   switch (action.type) {
@@ -71,7 +78,7 @@ const ShoppingCard = () => {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            dispatch({ type: "updateItemsFromInput" });
+            dispatch({ type: "updateItemsFromInput", });
           }}
         >
           <input
@@ -79,8 +86,8 @@ const ShoppingCard = () => {
             value={inputItems}
             onChange={(e) =>
               dispatch({
-                types: "updateInputItems",
-                payload: e.target.value,
+                type: "updateInputItems",
+                payload: isNaN(+e.target.value) ? 0 : +e.target.value,
               })
             }
             className="counter-input"
