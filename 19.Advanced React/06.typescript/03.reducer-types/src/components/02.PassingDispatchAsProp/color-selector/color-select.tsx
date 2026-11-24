@@ -1,5 +1,4 @@
 import { ChangeEventHandler } from "react";
-import HexColor from "../hex-color";
 import LabeledInput from "../common/labeled-input";
 
 // CSS styles for the container

@@ -1,8 +1,8 @@
 import { useState } from "react";
-import ColorSelect from "./components/color-selector";
-import SetColors from "./components/set-colors";
-import ColorGroups from "./components/color-group";
-import SavedColors from "./components/saved-colors";
+import ColorSelect from "./components/02.PassingDispatchAsProp/color-selector";
+import SetColors from "./components/02.PassingDispatchAsProp/set-colors";
+import ColorGroups from "./components/02.PassingDispatchAsProp/color-group";
+import SavedColors from "./components/02.PassingDispatchAsProp/saved-colors";
 import "./App.css";
 
 function App() {

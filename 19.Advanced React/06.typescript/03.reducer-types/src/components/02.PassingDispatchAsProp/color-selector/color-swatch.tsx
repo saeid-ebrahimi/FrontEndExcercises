@@ -1,4 +1,3 @@
-import { ReactNode } from "react";
 
 // CSS styles for the container
 const containerStyle: React.CSSProperties = {
