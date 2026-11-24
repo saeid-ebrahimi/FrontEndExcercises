@@ -1,5 +1,5 @@
 import "./App.css";
-import ShoppingCard from "./components/shopping-card";
+import ShoppingCard from "./shopping-card";
 
 function App() {
   return (
