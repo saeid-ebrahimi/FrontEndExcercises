@@ -1,4 +1,4 @@
-import colorNames from "color-name-list"; // Importing the color-name-list library
+import { colornames } from "color-name-list"; // Importing the color-name-list library
 
 type ColorNameProps = {
   hexColor: string;
@@ -6,7 +6,7 @@ type ColorNameProps = {
 
 const ColorName = ({ hexColor }: ColorNameProps) => {
   // Searching for the color name that matches the given hexColor
-  const color = colorNames.find((color) => {
+  const color = colornames.find((color) => {
     return color.hex === hexColor.toLowerCase();
   });
 

@@ -1,4 +1,4 @@
-import { hex } from "color-convert"; // Importing the color-convert library
+import convert from "color-convert"; // Importing the color-convert library
 import LabeledInput from "../common/labeled-input"; // Importing the LabeledInput component
 
 const containerStyle: React.CSSProperties = {
@@ -14,7 +14,7 @@ type HexToHSVProps = {
 
 const HexToHSV = ({ hexColor }: HexToHSVProps) => {
   // Convert the hexColor to HSV format using color-convert library
-  const color = hex.hsv(hexColor);
+  const color = convert.hex.hsv(hexColor);
   const [h, s, v] = color;
 
   return (

@@ -1,4 +1,4 @@
-import { hex } from "color-convert"; // Importing the color-convert library
+import convert from "color-convert"
 import LabeledInput from "../common/labeled-input"; // Importing the LabeledInput component
 
 const containerStyle: React.CSSProperties = {
@@ -14,7 +14,7 @@ type HexToCMYKProps = {
 
 const HexToCMYK = ({ hexColor }: HexToCMYKProps) => {
   // Convert the hexColor to CMYK format using color-convert library
-  const color = hex.cmyk(hexColor);
+  const color = convert.hex.cmyk(hexColor);
   const [c, m, y, k] = color;
 
   return (
