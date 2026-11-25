@@ -1,4 +1,4 @@
-import { useReducer, useState } from "react";
+import { useReducer } from "react";
 import ColorSelect from "./components/02.PassingDispatchAsProp/color-selector";
 import SetColors from "./components/02.PassingDispatchAsProp/set-colors";
 import ColorGroups from "./components/02.PassingDispatchAsProp/color-group";
@@ -16,7 +16,7 @@ function App() {
       />
       <SetColors dispatch={dispatch} hexColor={hexColor} />
       <ColorGroups hexColor={hexColor} />
-      <SavedColors hexColor={hexColor} />
+      <SavedColors hexColor={hexColor} dispatch={dispatch} />
     </div>
   );
 }
