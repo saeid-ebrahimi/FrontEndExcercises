@@ -1,9 +1,24 @@
 import convert from "color-convert";
 
+export type HexColor = `#${string}`;
+
+const isHexColor = (
+  str: string,
+): str is HexColor => {
+  return str.startsWith("#");
+};
+
+type RGBString =
+  `rgb(${number}, ${number}, ${number})`;
+
+type ColorFormats = "rgb" | "hex";
+
+type ActionTypes = `update-${ColorFormats}`;
+
 export type UpdateHexAction = {
   type: "update-hex";
   payload: {
-    hexColor: string;
+    hexColor: HexColor;
   };
 };
 
@@ -15,7 +30,7 @@ export type UpdateRgbAction = {
 };
 
 export type ColorState = {
-  hexColor: string;
+  hexColor: HexColor;
 };
 
 export const initialState: ColorState = {
@@ -33,7 +48,12 @@ export const colorReducer = (
     case "update-rgb":
       const { rgb } = action.payload;
       const color = "#" + convert.rgb.hex(rgb);
-      return { ...state, hexColor: color };
+      return {
+        ...state,
+        hexColor: isHexColor(color)
+          ? color
+          : state.hexColor,
+      };
     default:
       return state;
   }
