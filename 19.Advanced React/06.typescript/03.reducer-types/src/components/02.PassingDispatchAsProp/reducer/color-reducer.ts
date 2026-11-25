@@ -22,7 +22,7 @@ export const initialState: ColorState = {
   hexColor: "#c2025e",
 };
 
-const colorReducer = (
+export const colorReducer = (
   state: ColorState,
   action: UpdateHexAction | UpdateRgbAction,
 ) => {
