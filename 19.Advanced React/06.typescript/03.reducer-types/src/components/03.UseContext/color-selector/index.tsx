@@ -1,6 +1,8 @@
-import { ChangeEventHandler } from "react";
+import { useContext } from "react";
 import ColorSelect from "./color-select";
 import ColorSwatch from "./color-swatch";
+import { HexColor } from "../reducer";
+import { ColorContext } from "../context";
 
 // CSS styles for the container
 const containerStyle: React.CSSProperties = {
@@ -11,17 +13,18 @@ const containerStyle: React.CSSProperties = {
 };
 
 // Prop types for the ColorPicker component
-type ColorPickerProps = {
-  hexColor: string; // The current hexadecimal color value
-  onChange: ChangeEventHandler<HTMLInputElement>; // Event handler for color change
-};
 
 // The ColorPicker component allows users to choose and display a color
-const ColorPicker = ({ hexColor, onChange }: ColorPickerProps) => {
+const ColorPicker = () => {
+  const { hexColor, dispatch } = useContext(ColorContext);
+
   return (
     <div style={containerStyle}>
       <h3>Choose Color</h3>
-      <ColorSelect hexColor={hexColor} onChange={onChange} />
+      <ColorSelect
+        hexColor={hexColor}
+        onChange={e => dispatch({ type: "update-hex", payload: { hexColor: e.target.value as HexColor } })}
+      />
       <ColorSwatch hexColor={hexColor} />
     </div>
   );

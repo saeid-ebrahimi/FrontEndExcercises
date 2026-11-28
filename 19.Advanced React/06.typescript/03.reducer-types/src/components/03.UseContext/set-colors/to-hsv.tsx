@@ -1,5 +1,7 @@
 import convert from "color-convert"; // Importing the color-convert library
 import LabeledInput from "../common/labeled-input"; // Importing the LabeledInput component
+import { useContext } from "react";
+import { ColorContext } from "../context";
 
 const containerStyle: React.CSSProperties = {
   display: "grid",
@@ -8,11 +10,9 @@ const containerStyle: React.CSSProperties = {
   gap: "0.5rem",
 };
 
-type HexToHSVProps = {
-  hexColor: string;
-};
+const HexToHSV = () => {
+  const { hexColor } = useContext(ColorContext);
 
-const HexToHSV = ({ hexColor }: HexToHSVProps) => {
   // Convert the hexColor to HSV format using color-convert library
   const color = convert.hex.hsv(hexColor);
   const [h, s, v] = color;

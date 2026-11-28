@@ -1,8 +1,9 @@
-import { ActionDispatch, useState } from "react"; // Importing useState from React
+import { ActionDispatch, useContext, useState } from "react"; // Importing useState from React
 import id from "lodash.uniqueid"; // Importing the lodash.uniqueid function to generate unique IDs
 import AddSavedColor from "./add-saved-color"; // Importing the AddSavedColor component
 import SavedColor from "./saved-color"; // Importing the SavedColor component
 import { HexColor, UpdateHexAction, UpdateRgbAction } from "../reducer/color-reducer";
+import { ColorContext } from "../context";
 
 // Inline CSS styles for the container element
 const containerStyle: React.CSSProperties = {
@@ -12,10 +13,6 @@ const containerStyle: React.CSSProperties = {
   gap: "1rem",
 };
 
-type SavedColorsProps = {
-  hexColor: HexColor;
-  dispatch: ActionDispatch<[action: UpdateHexAction | UpdateRgbAction]>
-};
 
 // Initial saved colors data
 const saved_colors = [
@@ -23,7 +20,8 @@ const saved_colors = [
   { id: id(), name: "Royal Blue", hexColor: "#4169E1" as HexColor },
 ];
 
-const SavedColors = ({ hexColor, dispatch }: SavedColorsProps) => {
+const SavedColors = () => {
+  const { hexColor, dispatch } = useContext(ColorContext);
   const [savedColors, setSavedColors] = useState(saved_colors);
 
   return (

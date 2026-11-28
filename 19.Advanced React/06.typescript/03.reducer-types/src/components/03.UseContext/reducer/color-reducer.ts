@@ -37,9 +37,13 @@ export const initialState: ColorState = {
   hexColor: "#c2025e",
 };
 
+export type ColorAction =
+  | UpdateHexAction
+  | UpdateRgbAction;
+
 export const colorReducer = (
   state: ColorState,
-  action: UpdateHexAction | UpdateRgbAction,
+  action: ColorAction,
 ) => {
   switch (action.type) {
     case "update-hex":

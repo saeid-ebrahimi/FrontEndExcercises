@@ -1,10 +1,8 @@
-import { ActionDispatch } from "react";
 import ColorName from "./color-name"; // Importing the ColorName component
 import HexToCMYK from "./to-cmyk"; // Importing the HexToCMYK component
 import HexToHSL from "./to-hsl"; // Importing the HexToHSL component
 import HexToHSV from "./to-hsv"; // Importing the HexToHSV component
 import HexToRGB from "./to-rgb"; // Importing the HexToRGB component
-import { UpdateHexAction, UpdateRgbAction } from "../reducer/color-reducer";
 
 const containerStyle: React.CSSProperties = {
   display: "flex",
@@ -13,26 +11,24 @@ const containerStyle: React.CSSProperties = {
   gap: "1rem",
 };
 
-type SetColorsProps = {
-  hexColor: string;
-  dispatch: ActionDispatch<[action: UpdateHexAction | UpdateRgbAction]>
-};
 
-const SetColors = ({ hexColor, dispatch }: SetColorsProps) => {
+
+const SetColors = () => {
+
   return (
     <div style={containerStyle}>
       {/* Display the title */}
       <h3>Set Colors</h3>
       {/* Display the HexToRGB component */}
-      <HexToRGB dispatch={dispatch} hexColor={hexColor} />
+      <HexToRGB />
       {/* Display the HexToHSL component */}
-      <HexToHSL hexColor={hexColor} />
+      <HexToHSL />
       {/* Display the HexToHSV component */}
-      <HexToHSV hexColor={hexColor} />
+      <HexToHSV />
       {/* Display the HexToCMYK component */}
-      <HexToCMYK hexColor={hexColor} />
+      <HexToCMYK />
       {/* Display the ColorName component */}
-      <ColorName hexColor={hexColor} />
+      <ColorName />
     </div>
   );
 };

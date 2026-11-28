@@ -1,4 +1,6 @@
 // Importing utility functions to get related colors from the specified color.
+import { useContext } from "react";
+import { ColorContext } from "../context";
 import {
   getComplementColors,
   getTriadColors,
@@ -7,15 +9,12 @@ import {
 // Importing the component to display the related color palettes.
 import ColorGroupPalette from "./related-color-palette";
 
-// Defining the prop types for the ColorGroups component.
-type ColorGroupsProps = {
-  hexColor: string; // The hexadecimal color for which related colors will be generated.
-};
-
 // The ColorGroups component takes a hexadecimal color as input and displays two related color palettes:
 // 1. Complementary Palette
 // 2. Triadic Palette
-const ColorGroups = ({ hexColor }: ColorGroupsProps) => {
+const ColorGroups = () => {
+  const { hexColor } = useContext(ColorContext);
+
   // Using the utility function getTriadColors to get an array of triadic colors for the input color.
   const triadColors = getTriadColors(hexColor);
 
