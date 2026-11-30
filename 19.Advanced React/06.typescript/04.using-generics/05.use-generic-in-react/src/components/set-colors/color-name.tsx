@@ -1,10 +1,9 @@
 import { colornames } from "color-name-list"; // Importing the color-name-list library
-import { ColorContext } from "../../context";
-import { useContext } from "react";
+import { useContext } from "../../context";
 
 
 const ColorName = () => {
-  const { hexColor } = useContext(ColorContext);
+  const { hexColor } = useContext();
 
   // Searching for the color name that matches the given hexColor
   const color = colornames.find((color) => {

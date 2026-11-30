@@ -1,7 +1,6 @@
 import convert from "color-convert"; // Importing the color-convert library
 import LabeledInput from "../common/labeled-input"; // Importing the LabeledInput component
-import { useContext } from "react";
-import { ColorContext } from "../../context";
+import { useContext } from "../../context";
 
 const containerStyle: React.CSSProperties = {
   display: "grid",
@@ -12,7 +11,7 @@ const containerStyle: React.CSSProperties = {
 
 const HexToHSL = () => {
   // Convert the hexColor to HSL format using color-convert library
-  const { hexColor } = useContext(ColorContext);
+  const { hexColor } = useContext();
 
   const color = convert.hex.hsl(hexColor);
   const [h, s, l] = color;
