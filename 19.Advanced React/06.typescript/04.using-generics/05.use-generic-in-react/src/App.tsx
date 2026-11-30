@@ -1,7 +1,7 @@
-import ColorSelect from "./components/03.UseContext/color-selector";
-import SetColors from "./components/03.UseContext/set-colors";
-import ColorGroups from "./components/03.UseContext/color-group";
-import SavedColors from "./components/03.UseContext/saved-colors";
+import ColorSelect from "./components/color-selector";
+import SetColors from "./components/set-colors";
+import ColorGroups from "./components/color-group";
+import SavedColors from "./components/saved-colors";
 import "./App.css";
 
 function App() {

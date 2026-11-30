@@ -1,8 +1,8 @@
 import { useContext } from "react";
 import ColorSelect from "./color-select";
 import ColorSwatch from "./color-swatch";
-import { HexColor } from "../reducer";
-import { ColorContext } from "../context";
+import { HexColor } from "../../reducer";
+import { ColorContext } from "../../context";
 
 // CSS styles for the container
 const containerStyle: React.CSSProperties = {

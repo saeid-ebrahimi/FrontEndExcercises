@@ -1,5 +1,7 @@
 import convert from "color-convert"
 import LabeledInput from "../common/labeled-input"; // Importing the LabeledInput component
+import { useContext } from "react";
+import { ColorContext } from "../../context";
 
 const containerStyle: React.CSSProperties = {
   display: "grid",
@@ -8,11 +10,10 @@ const containerStyle: React.CSSProperties = {
   gap: "0.5rem",
 };
 
-type HexToCMYKProps = {
-  hexColor: string;
-};
 
-const HexToCMYK = ({ hexColor }: HexToCMYKProps) => {
+const HexToCMYK = () => {
+  const { hexColor } = useContext(ColorContext);
+
   // Convert the hexColor to CMYK format using color-convert library
   const color = convert.hex.cmyk(hexColor);
   const [c, m, y, k] = color;

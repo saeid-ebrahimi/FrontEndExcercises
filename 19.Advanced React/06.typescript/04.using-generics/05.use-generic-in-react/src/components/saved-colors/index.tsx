@@ -2,8 +2,8 @@ import { ActionDispatch, useContext, useState } from "react"; // Importing useSt
 import id from "lodash.uniqueid"; // Importing the lodash.uniqueid function to generate unique IDs
 import AddSavedColor from "./add-saved-color"; // Importing the AddSavedColor component
 import SavedColor from "./saved-color"; // Importing the SavedColor component
-import { HexColor, UpdateHexAction, UpdateRgbAction } from "../reducer/color-reducer";
-import { ColorContext } from "../context";
+import { HexColor, UpdateHexAction, UpdateRgbAction } from "../../reducer/color-reducer";
+import { ColorContext } from "../../context";
 
 // Inline CSS styles for the container element
 const containerStyle: React.CSSProperties = {

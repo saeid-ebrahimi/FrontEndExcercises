@@ -1,5 +1,5 @@
 import { colornames } from "color-name-list"; // Importing the color-name-list library
-import { ColorContext } from "../context";
+import { ColorContext } from "../../context";
 import { useContext } from "react";
 
 

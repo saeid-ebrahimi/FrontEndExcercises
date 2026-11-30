@@ -1,7 +1,7 @@
 import { ActionDispatch, MouseEventHandler } from "react"; // Importing MouseEventHandler from React
 import Button from "../common/button"; // Importing the Button component
 import ColorChangeSwatch from "../common/color-change-swatch"; // Importing the ColorChangeSwatch component
-import { HexColor, UpdateHexAction, UpdateRgbAction } from "../reducer/color-reducer";
+import { HexColor, UpdateHexAction, UpdateRgbAction } from "../../reducer/color-reducer";
 
 // Inline CSS styles for the container element
 const containerStyle = {

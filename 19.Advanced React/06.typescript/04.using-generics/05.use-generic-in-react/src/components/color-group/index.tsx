@@ -1,10 +1,10 @@
 // Importing utility functions to get related colors from the specified color.
 import { useContext } from "react";
-import { ColorContext } from "../context";
+import { ColorContext } from "../../context";
 import {
   getComplementColors,
   getTriadColors,
-} from "../utils/get-related-colors";
+} from "../../utils/get-related-colors";
 
 // Importing the component to display the related color palettes.
 import ColorGroupPalette from "./related-color-palette";
