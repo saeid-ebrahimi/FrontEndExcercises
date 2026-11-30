@@ -1,6 +1,6 @@
 import convert from "color-convert"
 import LabeledInput from "../common/labeled-input"; // Importing the LabeledInput component
-import { useContext } from "../../context";
+import { useHexColor } from "../../context";
 
 const containerStyle: React.CSSProperties = {
   display: "grid",
@@ -11,7 +11,7 @@ const containerStyle: React.CSSProperties = {
 
 
 const HexToCMYK = () => {
-  const { hexColor } = useContext();
+  const hexColor = useHexColor();
 
   // Convert the hexColor to CMYK format using color-convert library
   const color = convert.hex.cmyk(hexColor);

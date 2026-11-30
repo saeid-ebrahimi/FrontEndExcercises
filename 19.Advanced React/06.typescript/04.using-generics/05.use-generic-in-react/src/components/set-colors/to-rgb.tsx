@@ -1,6 +1,6 @@
 import convert from "color-convert"; // Importing the color-convert library
 import LabeledInput from "../common/labeled-input"; // Importing the LabeledInput component
-import { useContext } from "../../context";
+import { useDispatch, useHexColor } from "../../context";
 
 const containerStyle: React.CSSProperties = {
   display: "grid",
@@ -11,7 +11,8 @@ const containerStyle: React.CSSProperties = {
 
 const HexToRGB = () => {
   // Convert the hexColor to RGB format using color-convert library
-  const { hexColor, dispatch } = useContext();
+  const hexColor = useHexColor();
+  const dispatch = useDispatch();
   const color = convert.hex.rgb(hexColor);
   const [r, g, b] = color;
   const updateRGB = ({ red = r, green = g, blue = b }) => {

@@ -3,7 +3,7 @@ import id from "lodash.uniqueid"; // Importing the lodash.uniqueid function to g
 import AddSavedColor from "./add-saved-color"; // Importing the AddSavedColor component
 import SavedColor from "./saved-color"; // Importing the SavedColor component
 import { HexColor } from "../../reducer/color-reducer";
-import { useContext } from "../../context";
+import { useDispatch, useHexColor } from "../../context";
 
 // Inline CSS styles for the container element
 const containerStyle: React.CSSProperties = {
@@ -21,7 +21,8 @@ const saved_colors = [
 ];
 
 const SavedColors = () => {
-  const { hexColor, dispatch } = useContext()
+  const hexColor = useHexColor();
+  const dispatch = useDispatch();
   const [savedColors, setSavedColors] = useState(saved_colors);
 
   return (

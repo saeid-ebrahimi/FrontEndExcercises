@@ -1,7 +1,7 @@
 import ColorSelect from "./color-select";
 import ColorSwatch from "./color-swatch";
 import { HexColor } from "../../reducer";
-import { useContext } from "../../context";
+import { useDispatch, useHexColor } from "../../context";
 
 // CSS styles for the container
 const containerStyle: React.CSSProperties = {
@@ -15,7 +15,8 @@ const containerStyle: React.CSSProperties = {
 
 // The ColorPicker component allows users to choose and display a color
 const ColorPicker = () => {
-  const { hexColor, dispatch } = useContext();
+  const hexColor = useHexColor();
+  const dispatch = useDispatch();
 
   return (
     <div style={containerStyle}>

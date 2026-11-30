@@ -9,6 +9,16 @@ type ColorContextState = {
 
 export const [useContext, ContextProvider] = createContext<ColorContextState>();
 
+export const useDispatch = () => {
+    const { dispatch } = useContext();
+    return dispatch;
+};
+
+export const useHexColor = () => {
+    const { hexColor } = useContext();
+    return hexColor;
+};
+
 export const ColorProvider = ({ children }: PropsWithChildren) => {
     const [{ hexColor }, dispatch] = useReducer(colorReducer, initialState);
     return (
@@ -16,4 +26,4 @@ export const ColorProvider = ({ children }: PropsWithChildren) => {
             {children}
         </ContextProvider>
     )
-}
+};

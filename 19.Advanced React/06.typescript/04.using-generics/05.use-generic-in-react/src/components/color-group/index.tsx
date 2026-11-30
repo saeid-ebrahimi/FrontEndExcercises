@@ -1,5 +1,5 @@
 // Importing utility functions to get related colors from the specified color.
-import { useContext } from "../../context";
+import { useHexColor } from "../../context";
 import {
   getComplementColors,
   getTriadColors,
@@ -12,7 +12,7 @@ import ColorGroupPalette from "./related-color-palette";
 // 1. Complementary Palette
 // 2. Triadic Palette
 const ColorGroups = () => {
-  const { hexColor } = useContext();
+  const hexColor = useHexColor();
 
   // Using the utility function getTriadColors to get an array of triadic colors for the input color.
   const triadColors = getTriadColors(hexColor);
