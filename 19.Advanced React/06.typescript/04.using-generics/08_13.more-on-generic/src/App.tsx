@@ -1,17 +1,12 @@
-import ColorSelect from "./components/color-selector";
-import SetColors from "./components/set-colors";
-import ColorGroups from "./components/color-group";
-import SavedColors from "./components/saved-colors";
-import "./App.css";
+import Input from "./components/08.another-type-helper/input";
 
 function App() {
   return (
-    <div className="grid">
-      <ColorSelect />
-      <SetColors />
-      <ColorGroups />
-      <SavedColors />
-    </div>
+    <>
+      {" "}
+      <Input label="Name" value="Codelicks" onChange={() => { }} />
+      <Input label="Name" />
+    </>
   );
 }
 

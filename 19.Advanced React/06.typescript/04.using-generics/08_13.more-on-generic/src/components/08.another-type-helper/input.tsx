@@ -1,10 +1,11 @@
 import { ChangeEventHandler } from "react";
+
 type TightProps<
-  T extends Record<string, unknown>,
+  T,
 > = T | OptionalProps<T>;
 
 type OptionalProps<
-  T extends Record<string, unknown>,
+  T,
 > = Partial<Record<keyof T, undefined>>;
 
 type InputProps = TightProps<{
@@ -13,3 +14,16 @@ type InputProps = TightProps<{
 }> & {
   label: string;
 };
+
+const Input = ({ label, ...props }: InputProps) => {
+  return (
+    <div>
+      <label>
+        {label}
+        <input {...props} />
+      </label>
+    </div>
+  );
+};
+
+export default Input;
