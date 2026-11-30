@@ -1,4 +1,3 @@
-import Input from "./components/08.another-type-helper/input";
 
 function useLocalStorage<T>(identifier: string) {
   const set = (key: string, value: T) => {
