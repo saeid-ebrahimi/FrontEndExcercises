@@ -4,7 +4,6 @@ import ReactDOM from "react-dom/client";
 
 import App from "./App";
 import "./index.css";
-import reportWebVitals from "./reportWebVitals";
 import { ColorProvider } from "./context/context";
 
 ReactDOM.createRoot(
@@ -16,5 +15,3 @@ ReactDOM.createRoot(
     </ColorProvider>
   </React.StrictMode>
 );
-
-reportWebVitals();
