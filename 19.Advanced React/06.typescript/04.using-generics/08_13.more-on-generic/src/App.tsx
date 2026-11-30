@@ -1,25 +1,38 @@
-import Input from "./components/08.another-type-helper/input";
+import { ReactNode } from "react";
 
-function useLocalStorage<T>(identifier: string) {
-  const set = (key: string, value: T) => {
-    window.localStorage.setItem(key + identifier, JSON.stringify(value));
-  };
-
-  const get = (key: string): T | null => {
-    return JSON.parse(window.localStorage.getItem(key + identifier) || "null")
-  }
-
-  return { set, get };
+interface ProductListProps<T> {
+  rows: T[];
+  renderRow: (row: T) => ReactNode;
 };
 
+type Product = {
+  id: number
+  title: string,
+};
+
+export const ProductList = (props: ProductListProps<Product>) => {
+  return <ul>{props.rows.map((row) => props.renderRow(row))}</ul>;
+};
+
+const products = [
+  {
+    id: 1,
+    title: "product",
+  },
+];
+
 function App() {
-  const client = useLocalStorage<{ level: string }>("client");
-
-  client.set("level", { level: "student" });
-
-  const clientLevel = client.get("level");
-
-  return <></>;
+  return (
+    <div>
+      <ProductList rows={products} renderRow={(row) => <li key={row.id}>{row.title}</li>} />
+      <ProductList
+        rows={products}
+        renderRow={(row) => {
+          return <li key={row.id}>{row.title}</li>;
+        }}
+      ></ProductList>
+    </div>
+  );
 }
 
 export default App;
