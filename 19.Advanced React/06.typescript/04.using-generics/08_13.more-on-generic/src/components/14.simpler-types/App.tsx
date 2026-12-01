@@ -1,4 +1,4 @@
-import { Popup } from "./components/pop-up";
+import { Popup } from "./pop-up";
 
 function App() {
   return (
@@ -7,12 +7,12 @@ function App() {
         isOpen
         variant="with-controls"
         label="Click Me!"
-        onClick={() => {}}
+        onClick={() => { }}
       ></Popup>
       <Popup isOpen variant="no-controls"></Popup>
 
-      <Popup isOpen variant="with-controls"></Popup>
-      <Popup isOpen variant="without-controls" onClick={() => {}} />
+      {/* <Popup isOpen variant="with-controls"></Popup>
+      <Popup isOpen variant="without-controls" onClick={() => { }} /> */}
     </>
   );
 }

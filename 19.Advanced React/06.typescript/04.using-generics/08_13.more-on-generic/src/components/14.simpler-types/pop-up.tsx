@@ -1,12 +1,13 @@
 export type PopupProps<T extends AllowedVariants> = {
   isOpen: boolean;
-  variant: T;
-} & (T extends "with-controls"
-  ? {
+} & (
+    | {
+      variant: "with-controls"
       label: string;
       onClick: () => void;
     }
-  : {});
+    | { variant: "no-controls" }
+  );
 
 export type AllowedVariants = "with-controls" | "no-controls";
 
