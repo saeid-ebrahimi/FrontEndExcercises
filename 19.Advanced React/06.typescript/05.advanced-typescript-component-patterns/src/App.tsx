@@ -1,11 +1,12 @@
 import "./App.css";
-import { withMousePosition, DisplayMouseMove } from "./components/hoc";
+import { RenderMousePosition, DisplayMousePosition } from "./components/render-props";
 
 function App() {
-  const Wrapper = withMousePosition(DisplayMouseMove);
   return (
     <div className="container">
-      <Wrapper />
+      <RenderMousePosition>
+        {({ x, y }) => <DisplayMousePosition x={x} y={y} />}
+      </RenderMousePosition>
     </div>
   );
 }
