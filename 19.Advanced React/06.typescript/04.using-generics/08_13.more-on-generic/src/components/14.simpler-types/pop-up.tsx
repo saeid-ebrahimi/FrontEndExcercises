@@ -1,4 +1,4 @@
-export type PopupProps<T extends AllowedVariants> = {
+export type PopupProps = {
   isOpen: boolean;
 } & (
     | {
@@ -11,6 +11,6 @@ export type PopupProps<T extends AllowedVariants> = {
 
 export type AllowedVariants = "with-controls" | "no-controls";
 
-export const Popup = <T extends AllowedVariants>(props: PopupProps<T>) => {
+export const Popup = (props: PopupProps) => {
   return <></>;
 };
