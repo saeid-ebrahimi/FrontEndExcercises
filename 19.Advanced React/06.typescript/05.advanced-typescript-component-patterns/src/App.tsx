@@ -1,9 +1,11 @@
 import "./App.css";
-import MousePosition from "./components/position";
+import { withMousePosition, DisplayMouseMove } from "./components/hoc";
+
 function App() {
+  const Wrapper = withMousePosition(DisplayMouseMove);
   return (
     <div className="container">
-      <MousePosition />
+      <Wrapper />
     </div>
   );
 }
