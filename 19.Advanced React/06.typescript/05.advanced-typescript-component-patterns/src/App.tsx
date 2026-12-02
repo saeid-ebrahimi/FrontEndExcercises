@@ -1,6 +1,5 @@
-import { DisplayBooks } from "./components/06.render-props/display-books";
+import { Wrapper } from "./components/07.wrapper-component/wrapper";
 
 export default function App() {
-
-  return <DisplayBooks />
+  return <Wrapper />
 }
