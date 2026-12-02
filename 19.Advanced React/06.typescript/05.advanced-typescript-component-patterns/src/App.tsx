@@ -1,10 +1,11 @@
+import { Button } from "./components/04.limiting-prop-composition/button";
 import "./App.css";
-import { DisplayMousePosition } from "./components/03.custom-hooks/DisplayMousePosition";
 
 function App() {
   return (
     <div className="container">
-      <DisplayMousePosition />
+      <Button primary>Primary Button</Button>
+      <Button secondary>Secondary Button</Button>
     </div>
   );
 }
