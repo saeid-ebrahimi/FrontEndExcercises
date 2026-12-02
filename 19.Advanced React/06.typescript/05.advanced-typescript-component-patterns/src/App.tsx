@@ -1,5 +1,6 @@
-import { Wrapper } from "./components/07.wrapper-component/wrapper";
 import "./App.css";
+import { PolymorphicComponent } from "./components/08.polymorphic-component/polymorphic-component";
+
 export default function App() {
-  return <Wrapper />
+  return <PolymorphicComponent />
 }
