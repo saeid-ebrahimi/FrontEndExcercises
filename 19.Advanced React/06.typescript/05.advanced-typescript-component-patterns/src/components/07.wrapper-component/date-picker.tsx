@@ -1,5 +1,5 @@
 import ReactDatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker-cssmodules.min.css";
+import "react-datepicker/dist/react-datepicker.min.css";
 
 type DatePickerProps = {
     label: string;
@@ -11,7 +11,7 @@ export const DatePicker = (props: DatePickerProps) => {
     const { label, value, onChange } = props;
 
     return (
-        <div>
+        <div className={"container"}>
             {label && <label>{label}</label>}
             <div>
                 <ReactDatePicker value={value} onChange={onChange} />
