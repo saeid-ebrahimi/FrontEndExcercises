@@ -1,12 +1,13 @@
-import { SIMPLE_POST } from "./components/01.Simple/dummy-data"
-import { SimplePost, SimplePost1 } from "./components/01.Simple/SimplePost"
+import { SIMPLE_POST } from "./components/01.1.EnhancedPost/dummy-data"
+import { EnhancedPost } from "./components/01.1.EnhancedPost/EnhancedPost"
+import { SimplePost } from "./components/01.Simple/SimplePos"
 
 function App() {
 
   return (
     <>
       <SimplePost content={SIMPLE_POST.content} user={SIMPLE_POST.fullName} likesBy={SIMPLE_POST.likesBy} />
-      <SimplePost1 {...SIMPLE_POST} />
+      <EnhancedPost {...SIMPLE_POST} />
     </>
   )
 }

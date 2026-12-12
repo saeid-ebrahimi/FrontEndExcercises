@@ -1,6 +1,6 @@
-import type { TSimplePostApi } from "./type";
+import type { TEnhancedPostApi } from "./type";
 
-export const SIMPLE_POST: TSimplePostApi = {
+export const SIMPLE_POST: TEnhancedPostApi = {
     id: 1,
     fullName: "Ali Gholi",
     userName: "AGholi",

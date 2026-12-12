@@ -1,9 +1,9 @@
 import { render, screen, within } from "@testing-library/react"
-import { SimplePost } from "./SimplePost"
+import { SimplePost } from "../01.1.EnhancedPost/EnhancedPost"
 
 
-describe('SimplePost test suite', ()=>{
-    it('should be rendered in the document - no likes', ()=>{
+describe('SimplePost test suite', () => {
+    it('should be rendered in the document - no likes', () => {
         const someUserName = 'Alex';
         const someContent = 'Some content'
         render(<SimplePost
@@ -27,7 +27,7 @@ describe('SimplePost test suite', ()=>{
         expect(likesList).not.toBeInTheDocument();
     })
 
-    it('should be rendered in the document - with likes', ()=>{
+    it('should be rendered in the document - with likes', () => {
         const someUserName = 'Alex';
         const someContent = 'Some content'
         const someLikes = ['Alex', 'Mary']

@@ -1,40 +1,12 @@
 import { Avatar } from "./Avatar";
-import type { TSimplePostApi } from "./type";
-import classes from "./SimplePost.module.css"
-
-export function SimplePost(props: {
-    content: string,
-    user: string,
-    likesBy?: string[]
-}) {
-    function renderLikes() {
-        if (props.likesBy) {
-            return <div data-testid="likes-container">
-                <h3>Likes by:</h3>
-                <ul>
-                    {
-                        props.likesBy.map(like => {
-                            return <li key={like}>{like}</li>
-                        })
-                    }
-                </ul>
-            </div>
-        }
-    }
-
-    return <div data-testid="post-container">
-        <h2>{props.user}:</h2>
-        <p>{props.content}</p>
-        {renderLikes()}
-    </div>
-
-}
+import type { TEnhancedPostApi } from "./type";
+import classes from "./EnhancedPost.module.css"
 
 
 
-type TSimplePostProps = Omit<TSimplePostApi, "id">
+type TEnhancedPostProps = Omit<TEnhancedPostApi, "id">
 
-export function SimplePost1(props: TSimplePostProps) {
+export function EnhancedPost(props: TEnhancedPostProps) {
     const { content, fullName, userName, likesBy } = props;
     return (
         <div className={`reset ${classes["post-card"]}`} data-testid="post-container">

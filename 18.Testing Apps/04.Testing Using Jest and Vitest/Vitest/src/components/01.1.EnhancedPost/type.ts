@@ -1,0 +1,7 @@
+export type TEnhancedPostApi = {
+  id: 1;
+  content: string;
+  fullName: string;
+  userName: string;
+  likesBy?: string[];
+};
