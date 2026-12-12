@@ -11,6 +11,18 @@ describe(' Simple Post Suite', () => {
         const postContainer = screen.getByTestId('post-container');
         expect(postContainer).toBeInTheDocument();
 
-        const user = 
+        const user = screen.getByRole("heading")
+        expect(user).toBeInTheDocument();
+        expect(user).toHaveTextContent(SIMPLE_POST.userName);
+        expect(user).not.toHaveTextContent(SIMPLE_POST.fullName);
+
+        const postContent = screen.getByRole("paragraph");
+        expect(postContent).toBeInTheDocument();
+        expect(postContent).toHaveTextContent(SIMPLE_POST.content);
+        expect(postContent).not.toHaveTextContent(SIMPLE_POST.userName);
+
+        // getByRole shows error if the role not exists so we use queryByRole instead
+        const likeList = screen.queryByRole("list");
+        expect(likeList).not.toBeInTheDocument();
     })
 })
