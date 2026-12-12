@@ -1,5 +1,5 @@
 import { render, screen, } from "@testing-library/react"
-import { SimplePost } from "./SimplePos"
+import { SimplePost } from "./SimplePost"
 import { SIMPLE_POST } from "../01.1.EnhancedPost/dummy-data"
 
 describe(' Simple Post Suite', () => {
@@ -10,5 +10,7 @@ describe(' Simple Post Suite', () => {
 
         const postContainer = screen.getByTestId('post-container');
         expect(postContainer).toBeInTheDocument();
+
+        const user = 
     })
 })
