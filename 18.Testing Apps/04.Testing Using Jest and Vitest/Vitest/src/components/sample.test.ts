@@ -49,20 +49,73 @@ describe("Sample Component Test Suite", () => {
       expect(a + b).toBe(expected);
     },
   );
-  //   it.extend();
-  //   it.fails();
+  //   it.extend(); // to extend it function
 
-  //   it.fn();
-  //   it.for;
-  //   it.length;
-  //   it.name;
-  //   it.only();
-  //   it.override;
-  //   it.prototype;
-  //   it.runIf();
+  it.fails(
+    "should fail because the bug still exists",
+    () => {
+      expect(2 + 2).toBe(5);
+    },
+  );
+
+  //   it.fn(); // Use vi.fn() instead
+
+  // Recommendation: Prefer it.for() in new code when you need test
+  // context or concurrent snapshot assertions. Use it.each() for
+  // straightforward parameterized tests.
+  it.for([[1, 2, 3]])(
+    "adds numbers",
+    ([a, b, expected]) => {
+      expect(a + b).toBe(expected);
+    },
+  );
+
+  //   it.length; // Number of declared parameters in the function signature
+  //   it.name; // Function name
+  //   it.prototype; // Prototype object used when the function is called with new
+
+  // it.only usage
+  //   it.only() // Runs only the tests marked with .only in the relevant test run.
+  it("test 1", () => {
+    expect(true).toBe(true);
+  });
+
+  it.only("test 2", () => {
+    expect(true).toBe(true);
+  });
+
+  it("test 3", () => {
+    expect(true).toBe(true);
+  });
+
+  // Only test 2 executes.
+
+  // Important
+  //  Don't leave .only in committed code. Vitest can detect it and fail CI when allowOnly is disabled.
+
+  //   it.override usage
+  const test = it.extend({
+    username: "John",
+  });
+
+  describe("User tests", () => {
+    test.override({ username: "Alice" });
+
+    test("should use overridden fixture", ({
+      username,
+    }) => {
+      expect(username).toBe("Alice");
+    });
+  });
+
+  // run if
+  it.runIf(true)("production test", () => {
+    expect(true).toBe(true);
+  });
+
   //   it.skip();
   //   it.skipIf(true)("conditional test", () => {});
-  //   it.suite();
+  //   it.suite(); // not use this use describe instead
 
   it.todo(
     "should show error message on backend error",
