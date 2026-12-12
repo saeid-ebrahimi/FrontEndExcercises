@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest",
+    "test:file": "vitest src/components/01.Simple/SimplePost.test.tsx",
     "coverage": "vitest run --coverage"
   },
   "dependencies": {
