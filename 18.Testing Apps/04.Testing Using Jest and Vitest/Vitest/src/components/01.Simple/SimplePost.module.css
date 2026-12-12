@@ -1,0 +1,60 @@
+
+.post-card {
+    width: 300px;
+    margin: 100px auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(128, 128, 128, 0.418);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px
+}
+
+
+.post-card-user-box {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+    align-items: center;
+}
+
+.post-card-user-box_user-info {
+    display: flex;
+    flex-direction: column;
+    gap:4px;
+}
+
+.post-card-user-box_user-fullname {
+    font-size: 18px;
+    font-weight: bold;
+    height: fit-content;
+}
+
+.post-card-user-box_user-username {
+    font-size: 14px;
+    color: gray;
+}
+
+.post-card-content {
+    line-height: 1.3;
+}
+
+.post-card-like-container{
+    display: inline-flex;
+    align-items: start;
+    gap: 20px;
+    margin-left: 1rem;
+}
+
+.post-card-like__avatars {
+    display: flex;
+    gap:0
+}
+
+.post-card-likes-avatar{
+    margin-left: -1rem;
+}
+
+.post-card-like__names{
+   line-height: 1.3;
+}

@@ -1,0 +1,9 @@
+.avatar-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1E293B;
+    border: 2px solid lightgray;
+    border-radius: 1000000px;
+    color: white;
+};
