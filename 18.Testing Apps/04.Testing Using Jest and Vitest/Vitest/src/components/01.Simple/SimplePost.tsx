@@ -1,5 +1,5 @@
 import { Avatar } from "./Avatar";
-import { TSimplePostApi } from "./type";
+import type { TSimplePostApi } from "./type";
 import classes from "./SimplePost.module.css"
 
 export function SimplePost(props: {
@@ -34,10 +34,10 @@ export function SimplePost(props: {
 
 type TSimplePostProps = Omit<TSimplePostApi, "id">
 
-export function SimplePost1(props: TSimplePostProps){
-    const {content, fullName, userName, likesBy} = props;
+export function SimplePost1(props: TSimplePostProps) {
+    const { content, fullName, userName, likesBy } = props;
     return (
-        <div className={classes["post-card"]} data-testid="post-container">
+        <div className={`reset ${classes["post-card"]}`} data-testid="post-container">
             <div className={classes["post-card-user-box"]}>
                 <Avatar name={fullName} />
                 <div className={classes["post-card-user-box_user-info"]}>
@@ -47,7 +47,7 @@ export function SimplePost1(props: TSimplePostProps){
             </div>
             <p className={classes["post-card-content"]}>{content}</p>
             <div className={classes["post-card-like-container"]}>
-                <div className={classes["post-card-like__avatars"]}>      
+                <div className={classes["post-card-like__avatars"]}>
                     {likesBy?.map(item => <Avatar className={classes["post-card-likes-avatar"]} key={item} name={item} />)}
                 </div>
                 <p className={classes["post-card-like__names"]}>{likesBy?.join(", ")}</p>
