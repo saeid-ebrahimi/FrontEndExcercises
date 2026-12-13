@@ -1,4 +1,4 @@
-import { render, renderHook } from "@testing-library/react";
+import { renderHook } from "@testing-library/react";
 import { useArray } from "./useArray";
 import { act } from "react";
 
@@ -12,12 +12,7 @@ describe('useArray Test Suite', () => {
             // Assert
             expect(renderResult.result.current.array).toEqual(initialArray)
         })
-        // set
-        // push
-        // filter
-        // update
-        // remove
-        // clear
+
         it("should set works properly", () => {
             // Arrange 
             const newArray = [1, 2, 3];
@@ -43,6 +38,60 @@ describe('useArray Test Suite', () => {
 
             // assert
             expect(renderResult.result.current.array).toEqual([...initialArray, 1])
-        })
+        });
+
+        it("should filter works properly", () => {
+            // arrange
+            const renderResult = renderHook(() => useArray(initialArray));
+
+            // act
+            act(() => {
+                renderResult.result.current.filter(value => value < 4)
+            });
+
+            // arrange 
+            expect(renderResult.result.current.array).toEqual([1, 2, 3,]);
+        });
+
+        it("should update works properly", () => {
+            // arrange
+            const renderResult = renderHook(() => useArray(initialArray));
+
+            // act
+            act(() => {
+                renderResult.result.current.update(0, 10)
+            })
+
+            // arrange 
+            expect(renderResult.result.current.array).toEqual([10, ...initialArray.slice(1)]);
+        });
+
+        it("should remove works properly", () => {
+            // arrange
+            const renderResult = renderHook(() => useArray(initialArray));
+
+            // act
+            const lastIndex = initialArray.length - 1
+            act(() => {
+                renderResult.result.current.remove(lastIndex)
+            })
+
+            // arrange 
+            expect(renderResult.result.current.array).toEqual([...initialArray.slice(0, lastIndex)]);
+        });
+
+        it("should clear works properly", () => {
+            // arrange
+            const renderResult = renderHook(() => useArray(initialArray));
+
+            // act
+            act(() => {
+                renderResult.result.current.clear()
+            })
+
+            // assert
+            expect(renderResult.result.current.array).toEqual([])
+        });
+
     })
 })
