@@ -1,5 +1,5 @@
 import { Avatar } from "./Avatar";
-import type { TEnhancedPostApi } from "./type";
+import type { TEnhancedPostApi } from "../type";
 import classes from "./EnhancedPost.module.css"
 
 

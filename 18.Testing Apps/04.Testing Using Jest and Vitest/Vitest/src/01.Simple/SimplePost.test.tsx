@@ -1,6 +1,7 @@
 import { render, screen, within, } from "@testing-library/react"
 import { SimplePost } from "./SimplePost"
-import { SIMPLE_POST } from "../01.1.EnhancedPost/dummy-data"
+import { SIMPLE_POST } from "../01.1.EnhancedPost/constants";
+
 
 describe(' Simple Post Suite', () => {
     it('should be rendered in the document - no likes', () => {
