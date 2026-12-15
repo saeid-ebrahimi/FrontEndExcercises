@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 export function ShoppingList1(props: {
-    groceries: string[]
-    selectItem: Function
+    groceries: string[];
+    selectItem: (item: string) => void;
 }) {
     // Check for duplicates in groceries array
     const hasDuplicates = props.groceries.length !== new Set(props.groceries).size;
