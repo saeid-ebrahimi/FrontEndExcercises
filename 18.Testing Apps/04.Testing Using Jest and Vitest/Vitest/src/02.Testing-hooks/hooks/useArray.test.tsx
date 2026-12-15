@@ -93,5 +93,9 @@ describe('useArray Test Suite', () => {
             expect(renderResult.result.current.array).toEqual([])
         });
 
+    });
+
+    describe("useArray with string values", () => {
+        
     })
 })
