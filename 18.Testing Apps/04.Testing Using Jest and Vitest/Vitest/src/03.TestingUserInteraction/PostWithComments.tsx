@@ -6,7 +6,7 @@ type Comment = {
 
 let nextId = 0;
 
-export function PostWithComment(props: {
+export function PostWithComments(props: {
     content: string,
     user: string
 }) {
