@@ -96,6 +96,95 @@ describe('useArray Test Suite', () => {
     });
 
     describe("useArray with string values", () => {
-        
+        const initialArray = ["John", "Jane", "James", "Jones"];
+
+        it("should render initial values", () => {
+            // arrange
+            const renderResult = renderHook(() => useArray(initialArray));
+
+            // assert
+            expect(renderResult.result.current.array).toEqual(initialArray);
+        });
+
+        it("should set works properly", () => {
+            // arrange
+            const renderResult = renderHook(() => useArray(initialArray));
+
+            //act
+            const newArray = ["Ive", "Adam"]
+            act(() => {
+                renderResult.result.current.set(newArray);
+            });
+
+            // assert 
+            expect(renderResult.result.current.array).toEqual(newArray)
+        });
+
+        it("should push set properly", () => {
+            //arrange
+            const renderResult = renderHook(() => useArray(initialArray));
+
+            // act
+            act(() => {
+                renderResult.result.current.push("Sam");
+            })
+
+            // assert
+            expect(renderResult.result.current.array).toEqual([...initialArray, "Sam"])
+        });
+
+        it("should filter works properly", () => {
+            //arrange
+            const renderResult = renderHook(() => useArray(initialArray));
+
+            // act
+            const filterFunction = (value: string) => value.toLowerCase().startsWith("jo")
+            act(() => {
+                renderResult.result.current.filter(filterFunction)
+            });
+
+            // assert
+            expect(renderResult.result.current.array).toEqual(initialArray.filter(filterFunction))
+
+        });
+
+        it("should update works properly", () => {
+            //arrange
+            const renderResult = renderHook(() => useArray(initialArray));
+
+            // act
+            act(() => {
+                renderResult.result.current.update(0, "Jack");
+            });
+
+            // assert
+            expect(renderResult.result.current.array).toEqual(["Jack", ...initialArray.slice(1, initialArray.length)]);
+        });
+
+        it("should remove works properly", () => {
+            // arrange
+            const renderResult = renderHook(() => useArray(initialArray));
+
+            // act
+            act(() => {
+                renderResult.result.current.remove(0)
+            });
+
+            // assert
+            expect(renderResult.result.current.array).toEqual(initialArray.slice(1))
+        });
+
+        it("should clear works properly", () => {
+            // arrange
+            const renderResult = renderHook(() => useArray(initialArray));
+
+            // act
+            act(() => {
+                renderResult.result.current.clear()
+            });
+
+            // assert
+            expect(renderResult.result.current.array).toEqual([])
+        })
     })
 })
