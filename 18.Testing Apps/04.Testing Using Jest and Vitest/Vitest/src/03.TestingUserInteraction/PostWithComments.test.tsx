@@ -15,7 +15,13 @@ describe("post with comments component suite", () => {
         });
 
         it("test render properly", () => {
+            const commentInput = screen.getByTestId("comment-input");
+            const commentButton = within(screen.getByTestId("comment-container")).getByRole("button");
+            const commentContainer = screen.getByTestId("post-comment-container");
 
+            expect(commentInput).toBeInTheDocument()
+            expect(commentButton).toBeInTheDocument();
+            expect(commentContainer).toBeInTheDocument();
         })
 
         it("user can type comment", async () => {
