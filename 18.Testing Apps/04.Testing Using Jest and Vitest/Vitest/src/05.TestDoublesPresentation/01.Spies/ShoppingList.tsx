@@ -1,19 +1,22 @@
 import { useState } from 'react'
 
+export type Item = {
+    text: string,
+    checked: boolean
+}
+
 export function ShoppingList(props: {
     groceries: string[]
-    selectItem: (ite: string) => void;
+    selectItem: (itemText: Item["text"]) => void;
 }) {
     // Check for duplicates in groceries array
     const hasDuplicates = props.groceries.length !== new Set(props.groceries).size;
-    const [items, setItems] = useState<{
-        text: string,
-        checked: boolean
-    }[]>(props.groceries.map((item) => ({ text: item, checked: false })))
+    const [items, setItems] = useState<Item[]>(props.groceries.map((item) => ({ text: item, checked: false })))
 
     if (hasDuplicates) {
         return <p style={{ color: 'red' }}>List has duplicates!</p>
     }
+
     function handleItemChecked(item: string) {
         setItems((prevItems) => {
             return prevItems.map((prevItem) => {

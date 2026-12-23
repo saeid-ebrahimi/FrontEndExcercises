@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest",
-    "test:file": "vitest src/03.TestingUserInteraction/PostWithComments.test.tsx",
+    "test:file": "vitest src/05.TestDoublesPresentation/01.Spies/ShoppingList.test.tsx",
     "coverage": "vitest run --coverage"
   },
   "dependencies": {
