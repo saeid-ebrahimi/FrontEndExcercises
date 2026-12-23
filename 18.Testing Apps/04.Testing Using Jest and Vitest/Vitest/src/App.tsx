@@ -1,11 +1,11 @@
-import { PostWithComments } from "./03.TestingUserInteraction/PostWithComments"
+import { Post } from "./05.TestDoublesPresentation/02.simple-mocks/Post1"
 
 
 function App() {
 
   return (
     <>
-      <PostWithComments content={'Life is beautiful'} user={"John"} />
+      <Post content={'Life is beautiful'} id={"123"} user={"John"} />
     </>
   )
 }
