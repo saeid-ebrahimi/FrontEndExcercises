@@ -1,5 +1,5 @@
 import { act, render, screen, within } from "@testing-library/react"
-import { Post } from "./Post1"
+import { Post } from "./Post"
 import type { TPost } from "./type"
 
 vi.mock("./DataService.ts", () => ({

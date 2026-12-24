@@ -1,4 +1,4 @@
-import { Post } from "./05.TestDoublesPresentation/02.simple-mocks/Post1"
+import { Post } from "./05.TestDoublesPresentation/02.simple-mocks/Post"
 
 
 function App() {
