@@ -29,8 +29,6 @@ describe("Post Test Suite With Mock", () => {
             );
         })
         const commentContainer = screen.getByTestId("post-comment-container");
-        console.log(commentContainer);
-
         const comments = within(commentContainer).getAllByRole("paragraph");
         expect(comments.length).toBe(2);
         expect(comments[0]).toHaveTextContent("Cool1");

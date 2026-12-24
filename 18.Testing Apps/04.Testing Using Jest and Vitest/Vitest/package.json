@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest",
-    "test:file": "vitest src/05.TestDoublesPresentation/02.simple-mocks/Post.test.tsx",
+    "test:file": "vitest src/05.TestDoublesPresentation/03.MocksAndSpies/Post.test.tsx",
     "coverage": "vitest run --coverage"
   },
   "dependencies": {
