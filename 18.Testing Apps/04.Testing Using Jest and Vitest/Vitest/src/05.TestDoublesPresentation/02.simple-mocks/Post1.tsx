@@ -30,10 +30,8 @@ export function Post(props: Omit<TPost, "likesBy">) {
             <div data-testid="comment-container">
                 <AddCommentForm addComment={onAddComment} />
                 <div data-testid="post-comment-container">
-                    {
-                        comments.map((comment, index) => {
-                            return <p key={index}>{comment.content}</p>
-                        })
+                    {comments.map((comment, index) =>
+                        <p key={index}>{comment.content}</p>)
                     }
                 </div>
 
