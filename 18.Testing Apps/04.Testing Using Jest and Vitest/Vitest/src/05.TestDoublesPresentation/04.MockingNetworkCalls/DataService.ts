@@ -1,15 +1,18 @@
+import axios from "axios";
 import type { TComment } from "./type";
-export async function getCommentForPost(
+
+const APP_URL = "http://localhost:4000";
+
+export async function getCommentsForPostWithAxios(
   id: string,
 ): Promise<TComment[]> {
-  console.log(`getting comments for post ${id}`);
-  const comments: TComment[] = [];
-  comments.push({
-    content: "This it great!",
-  });
-  comments.push({
-    content: "Nice Car!",
-  });
-
-  return comments;
+  const response = await axios.get<TComment[]>(
+    `${APP_URL}/comments/${id}`,
+    {
+      params: {
+        id,
+      },
+    },
+  );
+  return response.data;
 }
