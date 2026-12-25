@@ -21,9 +21,11 @@ describe("Post Test Suite With Mock", () => {
         getCommentsForPostSpy.mockResolvedValueOnce(samplePost.comments);
 
         await act(async () => {
-            render(
-                <Post {...samplePost} />
-            );
+            render(<Post
+                user={samplePost.user}
+                content={samplePost.content}
+                id={samplePost.id}
+            />)
         });
 
         const commentContainer = screen.getByTestId("post-comment-container");

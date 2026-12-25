@@ -64,9 +64,11 @@ describe('Post tests with mocks', () => {
         axiosGetSpy.mockRejectedValueOnce(new Error("Network Error"));
 
         await act(async () => {
-            render(
-                <Post {...samplePost} />
-            )
+            render(<Post
+                user={samplePost.user}
+                content={samplePost.content}
+                id={samplePost.id}
+            />)
         });
         const errorLabel = screen.getByTestId("error-label");
         expect(errorLabel).toHaveTextContent("Error While getting comments");
