@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { PostLikes } from "./PostLikes";
+import { PostComments } from "./PostComments";
 import type { TPost, TComment } from "./type";
 import { AddCommentForm } from "./AddCommentForm";
 import { getCommentForPost } from "./DataService";
 
-export function Post(props: Omit<TPost, "likesBy">) {
+export function Post(props: Omit<TPost, "comments">) {
     const { user, content, id } = props
     const [comments, setComments] = useState<TComment[]>([]);
 
@@ -26,7 +26,7 @@ export function Post(props: Omit<TPost, "likesBy">) {
         <article data-testId={"post-container"}>
             <h2>{user}:</h2>
             <p>{content}</p>
-            <PostLikes likesBy={[]} />
+            <PostComments comments={comments} />
             <div data-testid="comment-container">
                 <AddCommentForm addComment={onAddComment} />
                 <div data-testid="post-comment-container">

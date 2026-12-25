@@ -5,7 +5,7 @@ import * as DataService from "./DataService"
 
 describe("Post Test Suite With Mock", () => {
 
-    const samplePost: Omit<TPost, "likesBy"> = {
+    const samplePost: Omit<TPost, "comments"> = {
         id: "2323",
         content: "This is Test content",
         user: "Test User",

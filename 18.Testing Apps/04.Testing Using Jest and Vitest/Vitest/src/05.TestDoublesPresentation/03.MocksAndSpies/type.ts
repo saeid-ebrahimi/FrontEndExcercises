@@ -2,7 +2,7 @@ export type TPost = {
   content: string;
   id: string;
   user: string;
-  likesBy?: string[];
+  comments?: TComment[];
 };
 
 export type TComment = {
